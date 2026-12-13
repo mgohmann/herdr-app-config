@@ -101,18 +101,6 @@
                       }
                     },
                     {
-                      "id": "prs",
-                      "label": "PRs",
-                      "icon": "mods/branch-pr/icons/pull-request.svg",
-                      "group": "panels",
-                      "action": {
-                        "type": "panel",
-                        "container": "panel",
-                        "stack": "panel-body",
-                        "target": "pull-requests"
-                      }
-                    },
-                    {
                       "id": "inbox",
                       "label": "Inbox",
                       "group": "panels",
@@ -231,13 +219,6 @@
                       "type": "block",
                       "content": {
                         "mod": "better-changes"
-                      }
-                    },
-                    {
-                      "id": "pull-requests",
-                      "type": "block",
-                      "content": {
-                        "mod": "branch-pr"
                       }
                     },
                     {

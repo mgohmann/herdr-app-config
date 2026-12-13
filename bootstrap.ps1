@@ -102,27 +102,7 @@ if (Test-Path $SourceThemes) {
     }
 }
 
-# 3b. Build branch-pr Go helper if Go is available
-$BranchPrDir = Join-Path $HerdrModsDir "branch-pr"
-$BranchPrHelper = Join-Path $BranchPrDir "helper"
-if (Test-Path $BranchPrHelper) {
-    if (Get-Command go -ErrorAction SilentlyContinue) {
-        Write-Host "Building branch-pr Go helper (herdr-pr.exe)..." -ForegroundColor Cyan
-        $BinDir = Join-Path $BranchPrDir "bin"
-        New-Item -ItemType Directory -Force -Path $BinDir | Out-Null
-        Push-Location $BranchPrHelper
-        try {
-            go build -o (Join-Path $BinDir "herdr-pr.exe") .
-            Write-Host "Built herdr-pr.exe" -ForegroundColor Green
-        } finally {
-            Pop-Location
-        }
-    } else {
-        Write-Host "Note: Go 1.23+ is required to build the branch-pr helper (herdr-pr.exe). Install Go from https://go.dev/dl/ and re-run bootstrap.ps1." -ForegroundColor Yellow
-    }
-}
-
-# 3c. WickSpeak: every variant's layout depends on it, but it is installed by its own tool
+# 3b. WickSpeak: every variant's layout depends on it, but it is installed by its own tool
 if (-not (Test-Path (Join-Path $HerdrModsDir "wickspeak"))) {
     Write-Host "Warning: the wickspeak mod is not installed. Run: wickspeak plugin install herdr-app" -ForegroundColor Yellow
 }

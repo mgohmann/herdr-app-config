@@ -5,7 +5,7 @@ Reproducible, Windows-first **Herdr** developer environment configuration.
 ## What's Included
 
 - **Layout:** `estro` ([munza/herdr-mods](https://github.com/munza/herdr-mods/tree/main/estro)), the only layout supported, with a **Rewrite** panel tab added.
-- **Mods** (vendored in `herdr/mods/`): `better-sidebar`, `better-tabs`, `better-files`, `better-changes`, `better-icons`, `better-config`, `branch-pr`, `t3-inbox`, `window-controls`, `revive` and [`rewrite`](https://github.com/mgohmann/herdrmod-rewrite).
+- **Mods** (vendored in `herdr/mods/`): `better-sidebar`, `better-tabs`, `better-files`, `better-changes`, `better-icons`, `better-config`, `t3-inbox`, `window-controls`, `revive` and [`rewrite`](https://github.com/mgohmann/herdrmod-rewrite).
 - **Theme:** `vesper` (`herdr/themes/`), copied by `bootstrap.ps1`. It is selected only if `settings.json` has no theme yet; an existing choice is left alone.
 - **Not included:** global key bindings and other Herdr settings. Those stay local to each machine.
 
@@ -14,7 +14,6 @@ Reproducible, Windows-first **Herdr** developer environment configuration.
 - The Herdr app, opened at least once (creates `~/.config/herdr-app/`).
 - **WickSpeak** mod, which every layout uses. It is installed by its own tool: `wickspeak plugin install herdr-app`. `bootstrap.ps1` only warns if it is missing.
 - **Node.js** for Revive's hooks.
-- **Go 1.23+** and an authenticated **GitHub CLI** (`gh auth login`) for the PRs tab. `branch-pr` calls a small Go helper (`herdr-pr.exe`) that wraps `gh`. `bootstrap.ps1` builds it into `mods/branch-pr/bin/` when Go is installed. Without it the PRs tab can't load pull requests.
 
 ## Quick Start (Windows / PowerShell)
 
@@ -22,7 +21,7 @@ Reproducible, Windows-first **Herdr** developer environment configuration.
 .ootstrap.ps1
 ```
 
-The bootstrapper copies the layouts and mods into `~/.config/herdr-app/` (no symlinks required) and prompts before overwriting existing ones. It then builds the `branch-pr` helper if Go is available, warns if WickSpeak is missing, offers an opt-in **GitHub Copilot CLI** check, and finally runs `switch-layout.ps1 estro` to apply the estro layout (layout-scoped keys, Revive hooks, and switching to it).
+The bootstrapper copies the layouts and mods into `~/.config/herdr-app/` (no symlinks required) and prompts before overwriting existing ones. It then warns if WickSpeak is missing, offers an opt-in **GitHub Copilot CLI** check, and finally runs `switch-layout.ps1 estro` to apply the estro layout (layout-scoped keys, Revive hooks, and switching to it).
 
 Pass `-Force` to overwrite existing layouts/mods without prompting:
 
