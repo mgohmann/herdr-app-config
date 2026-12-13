@@ -576,7 +576,7 @@ export class Agents {
   }
 
   refreshSpeakSets() {
-    const ps = shared("pocketspeak.speaking");
+    const ps = shared("wickspeak.speaking");
     if (!ps || typeof ps !== "object") {
       this._speakSets = { speaking: null, queued: null };
       return;

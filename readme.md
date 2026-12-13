@@ -48,7 +48,7 @@ Set `ai.harness` to `claude`, `antigravity`, `copilot` or `opencode` to pin one.
 
 ## WickSpeak speaking indicator (`better-sidebar`)
 
-`better-sidebar` is patched here (`herdr/mods/better-sidebar/views/agents.js` and `icons/waveform.svg`) to read `shared("pocketspeak.speaking")` (`{ speaking: boolean, terminals: string[], queued: string[] }`) published by the WickSpeak `herdr-app` mod (formerly PocketSpeak, so the shared key keeps its old name; no indicator is shown if WickSpeak is absent or disconnected):
+`better-sidebar` is patched here (`herdr/mods/better-sidebar/views/agents.js` and `icons/waveform.svg`) to read `shared("wickspeak.speaking")` (`{ speaking: boolean, terminals: string[], queued: string[] }`) published by the WickSpeak `herdr-app` mod (no indicator is shown if WickSpeak is absent or disconnected):
 
 - **Actively speaking (`#F5A191`):** highlights matching agent rows (including all agents in an Announcer Mode batch) and lead-terminal tab rows with a coral left accent bar, subtle row tint, and a pulsing waveform icon.
 - **Queued to speak (`#BB9AE2`):** shows a lavender left accent bar, subtle row tint, and waveform icon until playback starts or is cleared.
