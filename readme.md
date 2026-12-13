@@ -12,7 +12,7 @@ Reproducible, Windows-first **Herdr** developer environment configuration.
 ## Prerequisites
 
 - The Herdr app, opened at least once (creates `~/.config/herdr-app/`).
-- **PocketSpeak** mod, which every layout uses. It is installed by its own tool: `pocketspeak plugin install herdr-app`. `bootstrap.ps1` only warns if it is missing.
+- **WickSpeak** mod, which every layout uses. It is installed by its own tool: `wickspeak plugin install herdr-app`. `bootstrap.ps1` only warns if it is missing.
 - **Node.js** for Revive's hooks.
 - **Go 1.23+** and an authenticated **GitHub CLI** (`gh auth login`) for the PRs tab. `branch-pr` calls a small Go helper (`herdr-pr.exe`) that wraps `gh`. `bootstrap.ps1` builds it into `mods/branch-pr/bin/` when Go is installed. Without it the PRs tab can't load pull requests.
 
@@ -22,7 +22,7 @@ Reproducible, Windows-first **Herdr** developer environment configuration.
 .ootstrap.ps1
 ```
 
-The bootstrapper copies the layouts and mods into `~/.config/herdr-app/` (no symlinks required) and prompts before overwriting existing ones. It then builds the `branch-pr` helper if Go is available, warns if PocketSpeak is missing, offers an opt-in **GitHub Copilot CLI** check, and finally runs `switch-layout.ps1 estro` to apply the estro layout (layout-scoped keys, Revive hooks, and switching to it).
+The bootstrapper copies the layouts and mods into `~/.config/herdr-app/` (no symlinks required) and prompts before overwriting existing ones. It then builds the `branch-pr` helper if Go is available, warns if WickSpeak is missing, offers an opt-in **GitHub Copilot CLI** check, and finally runs `switch-layout.ps1 estro` to apply the estro layout (layout-scoped keys, Revive hooks, and switching to it).
 
 Pass `-Force` to overwrite existing layouts/mods without prompting:
 
@@ -47,9 +47,9 @@ The same row has a **Sync** button like VS Code's: it shows how far the branch i
 
 Set `ai.harness` to `claude`, `antigravity`, `copilot` or `opencode` to pin one. The diff is capped at 20,000 characters (`ai.diff_limit`) to stay under Windows' command-line limit. The staged diff goes to whichever provider the chosen CLI uses.
 
-## PocketSpeak speaking indicator (`better-sidebar`)
+## WickSpeak speaking indicator (`better-sidebar`)
 
-`better-sidebar` is patched here (`herdr/mods/better-sidebar/views/agents.js` and `icons/waveform.svg`) to read `shared("pocketspeak.speaking")` (`{ speaking: boolean, terminals: string[], queued: string[] }`) published by the PocketSpeak `herdr-app` mod (no indicator is shown if PocketSpeak is absent or disconnected):
+`better-sidebar` is patched here (`herdr/mods/better-sidebar/views/agents.js` and `icons/waveform.svg`) to read `shared("pocketspeak.speaking")` (`{ speaking: boolean, terminals: string[], queued: string[] }`) published by the WickSpeak `herdr-app` mod (formerly PocketSpeak, so the shared key keeps its old name; no indicator is shown if WickSpeak is absent or disconnected):
 
 - **Actively speaking (`#F5A191`):** highlights matching agent rows (including all agents in an Announcer Mode batch) and lead-terminal tab rows with a coral left accent bar, subtle row tint, and a pulsing waveform icon.
 - **Queued to speak (`#BB9AE2`):** shows a lavender left accent bar, subtle row tint, and waveform icon until playback starts or is cleared.

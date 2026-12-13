@@ -69,9 +69,9 @@ foreach ($m in $variant["mods"]) {
     $src = Join-Path $Repo "mods\$m"
     $dst = Join-Path $Home_ "mods\$m"
     if (-not (Test-Path $src)) {
-        # Not vendored: either shipped by Herdr, or installed by another tool (e.g. pocketspeak)
+        # Not vendored: either shipped by Herdr, or installed by another tool (e.g. wickspeak)
         if (Test-Path $dst) { Say "  mod $m : external, present" DarkGray }
-        elseif ($m -eq "pocketspeak") { Say "  mod $m : MISSING. Run: pocketspeak plugin install herdr-app" Red }
+        elseif ($m -eq "wickspeak") { Say "  mod $m : MISSING. Run: wickspeak plugin install herdr-app" Red }
         else { Say "  mod $m : not in repo and not installed (Herdr-shipped mods are fine)" Yellow }
         continue
     }

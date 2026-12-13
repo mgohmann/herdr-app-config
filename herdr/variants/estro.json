@@ -1,7 +1,7 @@
 {
   "description": "estro: better-sidebar, better-tabs, Files/Changes/PRs/Inbox/Rewrite.",
   "mods": [
-    "pocketspeak",
+    "wickspeak",
     "window-controls",
     "better-sidebar",
     "better-tabs",

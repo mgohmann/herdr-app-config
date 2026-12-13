@@ -122,9 +122,9 @@ if (Test-Path $BranchPrHelper) {
     }
 }
 
-# 3c. PocketSpeak: every variant's layout depends on it, but it is installed by its own tool
-if (-not (Test-Path (Join-Path $HerdrModsDir "pocketspeak"))) {
-    Write-Host "Warning: the pocketspeak mod is not installed. Run: pocketspeak plugin install herdr-app" -ForegroundColor Yellow
+# 3c. WickSpeak: every variant's layout depends on it, but it is installed by its own tool
+if (-not (Test-Path (Join-Path $HerdrModsDir "wickspeak"))) {
+    Write-Host "Warning: the wickspeak mod is not installed. Run: wickspeak plugin install herdr-app" -ForegroundColor Yellow
 }
 
 # 4. Optional: GitHub Copilot CLI (opt-in)

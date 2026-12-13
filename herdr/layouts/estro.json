@@ -279,13 +279,13 @@
           }
         },
         {
-          "id": "pocketspeak",
+          "id": "wickspeak",
           "type": "block",
           "size": {
             "px": 30
           },
           "content": {
-            "mod": "pocketspeak"
+            "mod": "wickspeak"
           }
         }
       ],
